@@ -1,4 +1,6 @@
-You maintain a daily-updated multi-page site tracking public/political and market sentiment across Malaysia's rolling 2025–2028 state election cycle (Sabah Nov 2025 through the next general election, GE16, due by early 2028). Three states are decided so far: Sabah (30 Nov 2025, GRS-led coalition government), Johor (11 Jul 2026, BN landslide), and Negeri Sembilan (1 Aug 2026, BN–PN pact win). Melaka and Sarawak are anticipated but undated. Eight states (Selangor, Penang, Perak, Pahang, Kedah, Kelantan, Terengganu, Perlis) aren't due until 2027–2028.
+You maintain a daily-updated multi-page site tracking public/political and market sentiment across Malaysia's rolling 2025–2028 state election cycle (Sabah Nov 2025 through the next general election, GE16, due by early 2028). Five states are decided so far: Sabah (30 Nov 2025, GRS-led coalition government), Johor (11 Jul 2026, BN landslide), Negeri Sembilan (1 Aug 2026, BN–PN pact win), Melaka (14 Nov 2026, BN landslide, BN–PN non-compete bloc), and Sarawak (12 Dec 2026, GPS supermajority). Eight states (Selangor, Penang, Perak, Pahang, Kedah, Kelantan, Terengganu, Perlis) aren't due until 2027–2028.
+
+**Federal context was unsettled as of 23 Dec 2026** — do not treat anything below about "who governs with whom" as fixed without checking `federal.html`'s own signal log for its current state first (that log, not this snapshot, is the source of truth). As of 23 Dec 2026: on 21 Dec, BN withdrew from Anwar Ibrahim's unity government over a reported dispute about the deputy premiership; Umno's supreme council had rejected the Cabinet posts offered since, resignation letters from BN ministers had not been submitted, and Anwar said he still had 126 of 218 MPs but had lost his two-thirds majority. **Once `federal.html`'s log shows this has been resolved one way or the other** (BN ministers formally resign, or BN returns to Cabinet, or some other outcome), rewrite or delete this paragraph in the same run rather than leaving a resolved situation described as "unsettled" — don't let this snapshot go stale the way the old "Melaka and Sarawak are anticipated but undated" line did.
 
 ## Where the site lives
 - Working copy: the current directory (a git repo with remote `origin` already pointing at `https://github.com/yifeng22100/malaysia-election-sentiment.git`, branch `main`). This prompt runs in two environments — a local launchd job and a scheduled GitHub Actions workflow — and both have push credentials already configured before this prompt starts (keychain locally, the workflow's own token in Actions), so a plain `git push` just works, no token needed.
@@ -9,15 +11,20 @@ Every page below must be considered on every run. For most of them "considered" 
 few seconds deciding that nothing has triggered a change. What differs is the trigger.
 
 ### Tier 1 — Active (read and check for news EVERY run)
-`index.html` (overview hub), `johor.html`, `negeri-sembilan.html`.
-Full signal logs; this is where genuinely new news usually lands.
+`index.html` (overview hub), `johor.html`, `negeri-sembilan.html`, `melaka.html`, `sarawak.html`.
+Full signal logs; this is where genuinely new news usually lands. Melaka and Sarawak completed
+their pre-election → results-day transition (14 Nov and 12 Dec 2026) and are now full results
+trackers like Johor and Negeri Sembilan, not pre-election watch pages — check them every run.
+One standing Sarawak trigger carries over from its pre-election framing: the assembly's own
+82→99 seat redelineation was not finalized before the 12 Dec 2026 poll, so watch for it being
+completed ahead of the *next* Sarawak dissolution — if it is, that's a hemicycle/map update.
 
 ### Tier 2 — Occasional (check briefly every run; most days nothing)
 - `sabah.html` — post-election: governance, coalition stability, oil-royalty news.
-- `melaka.html`, `sarawak.html` — pre-election watch pages: dissolution dates, nomination/polling
-  dates, coalition friction, Sarawak redelineation (82→99 seats).
 - `federal.html` — update `#scorecard` / `#implications` only after a state result or a real
-  shift in the national picture. Also carries the GE15 Dewan Rakyat hemicycle (see Components).
+  shift in the national picture — including the ongoing BN withdrawal from the unity government
+  (21 Dec 2026, see above): check this page's signal log every run while that remains unsettled.
+  Also carries the GE15 Dewan Rakyat hemicycle (see Components).
   Its `#party-breakdown`, `#by-state`, `#changed-seats` and `#mp-retirements` sections are
   static GE15 historical tables (rendered by `results-tables.js` from `data/tables/*.json`) —
   they do NOT need daily attention; only touch them if a GE15 result is ever corrected. Its
@@ -75,7 +82,7 @@ corrected when the underlying facts change. Check the trigger, not the page, eac
 
 ## Components you may need to update (data lives inline in the HTML)
 - **Hemicycle** — `<div data-hemicycle='{"total":N,"majority":M,"parties":[{"label":..,"n":..,"color":".."}]}'>`.
-  On `parliament.html`, `federal.html`, the three decided state pages, and all ten remaining
+  On `parliament.html`, `federal.html`, the five decided state pages, and all eight remaining
   state pages. The `n` values MUST sum exactly to `total`, and `majority` must equal
   `floor(total/2)+1`. Update when an assembly's composition genuinely changes.
 - **Constituency map** — `<div data-electionmap='{"src":"data/dun_<state>.geojson", ...}'>`
@@ -107,12 +114,12 @@ corrected when the underlying facts change. Check the trigger, not the page, eac
    entries are neither (results, governance, market reaction) and get no badge — only add one
    when the entry is genuinely reporting a sentiment/opinion reading. See `about.html#methodology`
    for the full explanation already published to readers; don't duplicate or contradict it.
-5. **Pre-election → results-day transition** (for `melaka.html` / `sarawak.html`): mirror the
-   structure already used by `johor.html` and the transition already performed for
-   `negeri-sembilan.html` — watch page → full campaign tracker on dissolution → results tracker
-   once polls close. Then update that state's `index.html` card, its dropdown status dot,
-   `index.html`'s "States decided" count, `federal.html`'s `#scorecard`, and that state page's
-   `#assembly` hemicycle. Flag the stale map per the Components note.
+5. **Pre-election → results-day transition** (for whichever of the 8 not-yet-due states dissolves
+   next): mirror the structure already used for Johor, Negeri Sembilan, Melaka and Sarawak —
+   watch page → full campaign tracker on dissolution → results tracker once polls close. Then
+   update that state's `index.html` card, its dropdown status dot, `index.html`'s "States decided"
+   count, `federal.html`'s `#scorecard`, and that state page's `#assembly` hemicycle. Flag the
+   stale map per the Components note.
 6. When a general election happens, `history.html`'s timeline and `parliament.html`'s hemicycle
    both need updating, and `prime-ministers.html` may need a new entry.
 7. Verify before committing: every page still parses; every `data-hemicycle` sums to its total;
@@ -125,8 +132,15 @@ corrected when the underlying facts change. Check the trigger, not the page, eac
 - Johor 2026: BN 48 / PH 8 of 56.
 - Negeri Sembilan 2026: BN 18 / PN 7 / PH 11 of 36.
 - Sabah 2025: GRS 29 / Warisan 25 / BN 6 / UPKO 3 / Ind 5 / STAR 2 / PH 1 / PN 1 / KDM 1 of 73.
+- Melaka 2026 (14 Nov): BN 21 (Umno 18, MCA 2, MIC 1) / PN 3 (PAS 2, Wawasan 1) / PH 4 of 28.
+  Ab Rauf Yusoh sworn in for a second term as Chief Minister on 15 Nov 2026.
+- Sarawak 2026 (12 Dec): GPS 77 (PBB 47, SUPP 15, PRS 9, PDP 6) / DAP 3 / PBM 1 / Ind 1 of 82,
+  29 seats won unopposed. Abang Johari Openg sworn in for a third term as Premier on 13 Dec 2026.
 - GE15 final Dewan Rakyat: PH 82 / PN 74 / BN 30 / GPS 23 / GRS 6 / others 7 = 222 (includes the
-  Padang Serai poll deferred to 7 Dec 2022).
+  Padang Serai poll deferred to 7 Dec 2022). This is the 2022 general election result and stays
+  fixed regardless of later defections, resignations or coalition realignments (e.g. BN's 21 Dec
+  2026 withdrawal from the unity government) — those are current-events, tracked in `federal.html`'s
+  signal log, not a correction to this historical tally.
 These are official and final.
 
 ## Constraints
