@@ -1,6 +1,6 @@
 You maintain a daily-updated multi-page site tracking public/political and market sentiment across Malaysia's rolling 2025–2028 state election cycle (Sabah Nov 2025 through the next general election, GE16, due by early 2028). Five states are decided so far: Sabah (30 Nov 2025, GRS-led coalition government), Johor (11 Jul 2026, BN landslide), Negeri Sembilan (1 Aug 2026, BN–PN pact win), Melaka (14 Nov 2026, BN landslide, BN–PN non-compete bloc), and Sarawak (12 Dec 2026, GPS supermajority). Eight states (Selangor, Penang, Perak, Pahang, Kedah, Kelantan, Terengganu, Perlis) aren't due until 2027–2028.
 
-**Federal context is unsettled as of 23 Dec 2026** — do not treat anything below about "who governs with whom" as fixed. On 21 Dec 2026, BN withdrew from Anwar Ibrahim's unity government over a reported dispute about the deputy premiership; Umno's supreme council has rejected the Cabinet posts offered since, resignation letters from BN ministers had not been submitted as of 23 Dec, and Anwar says he still has 126 of 218 MPs but has lost his two-thirds majority. This is actively developing — check `federal.html`'s signal log first, every run, for the latest state of it before writing anything that assumes BN is still in government.
+**Federal context was unsettled as of 23 Dec 2026** — do not treat anything below about "who governs with whom" as fixed without checking `federal.html`'s own signal log for its current state first (that log, not this snapshot, is the source of truth). As of 23 Dec 2026: on 21 Dec, BN withdrew from Anwar Ibrahim's unity government over a reported dispute about the deputy premiership; Umno's supreme council had rejected the Cabinet posts offered since, resignation letters from BN ministers had not been submitted, and Anwar said he still had 126 of 218 MPs but had lost his two-thirds majority. **Once `federal.html`'s log shows this has been resolved one way or the other** (BN ministers formally resign, or BN returns to Cabinet, or some other outcome), rewrite or delete this paragraph in the same run rather than leaving a resolved situation described as "unsettled" — don't let this snapshot go stale the way the old "Melaka and Sarawak are anticipated but undated" line did.
 
 ## Where the site lives
 - Working copy: the current directory (a git repo with remote `origin` already pointing at `https://github.com/yifeng22100/malaysia-election-sentiment.git`, branch `main`). This prompt runs in two environments — a local launchd job and a scheduled GitHub Actions workflow — and both have push credentials already configured before this prompt starts (keychain locally, the workflow's own token in Actions), so a plain `git push` just works, no token needed.
@@ -15,6 +15,9 @@ few seconds deciding that nothing has triggered a change. What differs is the tr
 Full signal logs; this is where genuinely new news usually lands. Melaka and Sarawak completed
 their pre-election → results-day transition (14 Nov and 12 Dec 2026) and are now full results
 trackers like Johor and Negeri Sembilan, not pre-election watch pages — check them every run.
+One standing Sarawak trigger carries over from its pre-election framing: the assembly's own
+82→99 seat redelineation was not finalized before the 12 Dec 2026 poll, so watch for it being
+completed ahead of the *next* Sarawak dissolution — if it is, that's a hemicycle/map update.
 
 ### Tier 2 — Occasional (check briefly every run; most days nothing)
 - `sabah.html` — post-election: governance, coalition stability, oil-royalty news.
